@@ -17,8 +17,8 @@ A plain LLM doesn't know anything about a specific event. RAG fixes this by retr
 | LLM | Llama 3.3 (served via Groq) |
 | Orchestration | LangChain |
 | Vector store | FAISS |
-| Embeddings | `<your embedding model>` |
-| Interface | `<Streamlit / CLI / notebook>` |
+| Embeddings | `sentence-transformers/all-MiniLM-L6-v2` |
+| Interface | Streamlit |
 | Language | Python 3.10+ |
 
 ## How It Works
@@ -44,23 +44,22 @@ User question ──► Embed ──► Similarity search ◄──┘
 
 ## Project Structure
 
-```
-.
-├── data/              # FDP source documents
-├── app.py             # Chatbot entry point
-├── ingest.py          # Chunking + FAISS index building
+```text
+Retrieval-Augmented_Generation_ChatBot/
+├── app.py            # Streamlit chat interface
+├── ingest.py         # Chunking + FAISS index building
+├── rag.py            # Config, retrieval and answering
 ├── requirements.txt
-├── .env.example
 └── README.md
 ```
 
-> Adjust file names to match your repo.
+Add your own documents to a `data/` folder before running `ingest.py`.
 
 ## Setup
 
 ```bash
-git clone https://github.com/sehajsinghjohar-cpu/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/sehajsinghjohar-cpu/Retrieval-Augmented_Generation_ChatBot.git
+cd Retrieval-Augmented_Generation_ChatBot
 
 python -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
@@ -81,7 +80,7 @@ GROQ_API_KEY=your_groq_api_key_here
 python ingest.py
 
 # 2. Start the chatbot
-python app.py            # or: streamlit run app.py
+streamlit run app.py
 ```
 
 Example questions:
